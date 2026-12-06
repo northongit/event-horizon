@@ -1,0 +1,5 @@
+{
+  "name": "event-horizon",
+  "owner": { "name": "Event Horizon" },
+  "plugins": [{ "name": "event-horizon", "source": "./" }]
+}
