@@ -1,3 +1,4 @@
+import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, ThemeSetArgs, ThemeSound, ThemeStyle } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
@@ -126,6 +127,9 @@ const DISK = 14
 
 let warping = false
 
+// Which scene is up, so the button above the prompt can offer the other way.
+const current = atom({ plugin: 'event-horizon', key: 'mode' } as const, 'home' as Mode)
+
 function look(mode: Mode, withExtras: boolean): ThemeSetArgs {
   const base: ThemeSetArgs = {
     colors,
@@ -137,6 +141,7 @@ function look(mode: Mode, withExtras: boolean): ThemeSetArgs {
 }
 
 async function show($: EngineInterface, mode: Mode): Promise<void> {
+  await update($, current, () => mode)
   try {
     const set = await $.theme.set(look(mode, true))
 
@@ -215,18 +220,26 @@ export const register: Register = on => {
     )
   })
 
-  // The line just above the box you type in.
-  on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
+  // The line just above the box you type in, with the way home (or in). The
+  // backdrop only hears taps where no part of the app lies over it, so this
+  // button is the sure way across.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
       return next(e)
     }
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Button, Text } = $.ui.resolve(e)
+    const mode = await read($, current)
 
     return (
       <Box>
         <Text color="#f5c27a">✦ </Text>
         <Text color="#c9c6c0">north</Text>
-        <Text color="#6f6c67"> · transmitting across the event horizon</Text>
+        <Text color="#6f6c67"> · transmitting across the event horizon  </Text>
+        {mode === 'home' ? (
+          <Button key="enter" label="◉ Enter chat" onPress={() => enter($)} />
+        ) : (
+          <Button key="home" label="⌂ Home" onPress={() => show($, 'home')} />
+        )}
       </Box>
     )
   })
