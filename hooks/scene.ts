@@ -346,11 +346,15 @@ export function chat(seconds: number): string {
   ${stars(9, 190)}
   <!-- far constellations, lower left -->
   <g opacity="0.55">${cluster(301, 210, 720, 24, 70)}${cluster(302, 420, 880, 16, 50)}${cluster(303, 120, 420, 14, 50)}</g>
+  <defs><filter id="hglow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter></defs>
   <g transform="translate(${CHAT.x} ${CHAT.y})">
     ${sky(seconds, 'c', CHAT_SKY, CHAT.ring, 11, 21)}
-    <g transform="translate(0 76)">
-      <rect x="-30" y="-11" width="60" height="22" rx="11" fill="#0c0c10" stroke="#ffffff" stroke-opacity="0.22"/>
-      <text y="4" text-anchor="middle" font-family="${FONT}" font-size="11" fill="#ffffff" opacity="0.85">Home</text>
+    <!-- the way home: a glowing house button under the hole -->
+    <g transform="translate(0 86)">
+      <rect x="-52" y="-19" width="104" height="38" rx="19" fill="#f5c27a" opacity="0.18" filter="url(#hglow)"/>
+      <rect x="-48" y="-16" width="96" height="32" rx="16" fill="#0c0c10" stroke="#f5c27a" stroke-opacity="0.75" stroke-width="1.5"/>
+      <path d="M-34 1L-24 -8L-14 1M-31 -2V8H-17V-2M-26.5 8V2H-21.5V8" fill="none" stroke="#f5c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="9" y="5" text-anchor="middle" font-family="${FONT}" font-size="14" letter-spacing="1.5" fill="#ffffff">home</text>
     </g>
   </g>
 </svg>`

@@ -7,8 +7,8 @@ import type { Mode } from './scene'
 // Event Horizon: a black hole star map for the desktop app.
 //
 // Home: "welcome north" over a small bright black hole, constellations of
-// ideas swirling round it. Drag to spin the sky; it keeps turning, then
-// settles. Tap the hole and you fall in, landing in the chat: the same sky,
+// ideas swirling round it. Drag round the hole to spin the sky, toward or
+// away from it to tip the disk in 3D; it keeps turning, then settles. Tap the hole and you fall in, landing in the chat: the same sky,
 // with the hole in the top right corner. Tap that to come home.
 // /blackhole and /chat do the same from the prompt.
 
@@ -179,7 +179,7 @@ export const register: Register = on => {
   on('command.run', { command: 'blackhole' }, async $ => {
     await show($, 'home')
 
-    return { text: 'Back at the event horizon. Drag to spin, tap the hole to dive in.' }
+    return { text: 'Back at the event horizon. Drag around the hole to spin it, up and down to tip it, tap the hole to dive in.' }
   })
 
   on('command.run', { command: 'chat' }, async $ => {
@@ -238,8 +238,9 @@ export const register: Register = on => {
         await enter($)
       }
     } else if (e.scene === SCENE.chat) {
-      // The corner hole and its "Home" tag, top right.
-      if (e.x > 0.74 && e.y < 0.34) {
+      // The corner hole and its home button, top right. Generous, as a narrow
+      // window slices the scene's sides and moves them a little.
+      if (e.x > 0.68 && e.y < 0.42) {
         await show($, 'home')
       }
     }
