@@ -14,7 +14,7 @@ export type Mode = 'home' | 'warp' | 'chat'
 // Where each hole sits in the 1600 x 1000 scene, and how far its turning field
 // reaches. spin.ts holds the same numbers.
 export const HOME = { x: 800, y: 500, ring: 385 }
-export const CHAT = { x: 1330, y: 190, ring: 315 }
+export const CHAT = { x: 1180, y: 200, ring: 315 }
 
 function random(seed: number): () => number {
   let s = seed >>> 0

@@ -48,7 +48,7 @@ function unit(): number {
 function center(): vec2 {
   const k = unit()
   const home = vec2(size.x * 0.5, size.y * 0.5)
-  const corner = vec2(size.x * 0.5 + 530 * k, size.y * 0.5 + 310 * k)
+  const corner = vec2(size.x * 0.5 + 380 * k, size.y * 0.5 + 300 * k)
 
   return vec2(mix(home, corner, v.mode))
 }

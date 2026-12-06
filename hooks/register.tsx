@@ -238,9 +238,10 @@ export const register: Register = on => {
         await enter($)
       }
     } else if (e.scene === SCENE.chat) {
-      // The corner hole and its home button, top right. Generous, as a narrow
-      // window slices the scene's sides and moves them a little.
-      if (e.x > 0.68 && e.y < 0.42) {
+      // The corner hole and its home button, top right but in from the edge,
+      // so the desktop app's side panel doesn't cover it. Generous, as a
+      // narrow window slices the scene's sides and moves them a little.
+      if (e.x > 0.6 && e.x < 0.88 && e.y < 0.42) {
         await show($, 'home')
       }
     }
