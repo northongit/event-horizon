@@ -256,7 +256,7 @@ function constellations(list: Constellation[], seed: number, labelSize: number):
     const x = Math.cos(a) * c.r
     const y = Math.sin(a) * c.r
 
-    out += cluster(seed + i * 17, x, y, c.count, c.spread)
+    out += cluster(seed + i * 17, x, y, Math.round(c.count * 0.7), c.spread)
     out += label(c, x, y - labelSize * 1.9, labelSize)
   })
 
@@ -312,7 +312,7 @@ function sky(seconds: number, id: string, list: Constellation[], ring: number, l
     <g class="turn">
       ${arc(ring - 25, -160, -20, 0.14)}${arc(ring - 25, 40, 150, 0.1)}
       <g class="orb1">${streak(ring - 25, 200, 30)}${streak(ring - 25, 20, 20)}</g>
-      ${dust(seed, 60, ring - 60, 330)}
+      ${dust(seed, 60, ring - 60, 190)}
       ${constellations(list, seed + 100, labelSize)}
     </g>
     ${blackHole(id, seconds)}`
@@ -323,7 +323,7 @@ export function home(seconds: number): string {
   <style>${BASE_STYLE}</style>
   <rect x="-1000" y="-1000" width="3600" height="3000" fill="#030304"/>
   ${SMOKE}
-  ${stars(7, 240)}
+  ${stars(7, 170)}
   <g transform="translate(${HOME.x} ${HOME.y})">
     ${sky(seconds, 'h', HOME_SKY, HOME.ring, 13, 11)}
     <!-- the greeting and the way in, which stay put while the sky turns -->
@@ -343,9 +343,9 @@ export function chat(seconds: number): string {
   <style>${BASE_STYLE}</style>
   <rect x="-1000" y="-1000" width="3600" height="3000" fill="#030304"/>
   ${SMOKE}
-  ${stars(9, 280)}
+  ${stars(9, 190)}
   <!-- far constellations, lower left -->
-  <g opacity="0.55">${cluster(301, 210, 720, 34, 70)}${cluster(302, 420, 880, 22, 50)}${cluster(303, 120, 420, 20, 50)}</g>
+  <g opacity="0.55">${cluster(301, 210, 720, 24, 70)}${cluster(302, 420, 880, 16, 50)}${cluster(303, 120, 420, 14, 50)}</g>
   <g transform="translate(${CHAT.x} ${CHAT.y})">
     ${sky(seconds, 'c', CHAT_SKY, CHAT.ring, 11, 21)}
     <g transform="translate(0 76)">
@@ -368,7 +368,7 @@ function warp(): string {
   </style>
   <rect x="-1000" y="-1000" width="3600" height="3000" fill="#030304"/>
   <g transform="translate(800 500)">
-    <g class="pull"><g transform="translate(-800 -500)">${stars(7, 240)}</g>${dust(11, 60, 330, 330)}${constellations(HOME_SKY, 111, 13)}</g>
+    <g class="pull"><g transform="translate(-800 -500)">${stars(7, 150)}</g>${dust(11, 60, 330, 160)}${constellations(HOME_SKY, 111, 13)}</g>
     <g class="fall">${blackHole('w', 3)}</g>
   </g>
   <rect x="-1000" y="-1000" width="3600" height="3000" fill="#000000" class="dark"/>

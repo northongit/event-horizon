@@ -192,7 +192,8 @@ export const register: Register = on => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
       return next(e)
     }
-    if (e.props.plugin !== 'event-horizon') {
+    // Installed, the name can carry its marketplace: event-horizon@event-horizon.
+    if (e.props.plugin.split('@')[0] !== 'event-horizon') {
       return next(e)
     }
     const mode = (Object.keys(SCENE) as Mode[]).find(m => SCENE[m] === e.props.scene)
