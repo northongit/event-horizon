@@ -14,7 +14,7 @@ The theme shows inside each session; the app's own New session page keeps its lo
 At the prompt of a terminal session:
 
 ```
-/plugin install event-horizon --marketplace OWNER/event-horizon
+/plugin install event-horizon --marketplace northongit/event-horizon
 ```
 
 Answer `y` to add the marketplace, then pick the user scope so it loads in every session.
@@ -22,7 +22,7 @@ Answer `y` to add the marketplace, then pick the user scope so it loads in every
 From a shell:
 
 ```
-claude plugin install event-horizon --marketplace OWNER/event-horizon
+claude plugin install event-horizon --marketplace northongit/event-horizon
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `OWNER/event-horizon`, then Add plugin.
+In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `northongit/event-horizon`, then Add plugin.
