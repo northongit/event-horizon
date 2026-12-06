@@ -140,6 +140,7 @@ async function show($: EngineInterface, mode: Mode): Promise<void> {
   try {
     const set = await $.theme.set(look(mode, true))
 
+    $.ui.log(`event-horizon: theme.set ${SCENE[mode]}: ${set.isDrawn ? 'drawn' : `not drawn: ${set.reason}`}`)
     if (!set.isDrawn) {
       $.ui.status(set.reason)
     }
@@ -192,15 +193,17 @@ export const register: Register = on => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
       return next(e)
     }
-    // Installed, the name can carry its marketplace: event-horizon@event-horizon.
-    if (e.props.plugin.split('@')[0] !== 'event-horizon') {
-      return next(e)
-    }
+    // Match on our own scene names alone: how the engine spells the plugin
+    // (event-horizon, event-horizon@event-horizon, ...) varies with how it was
+    // installed, and no other plugin names its scenes eh-home, eh-chat or eh-warp.
     const mode = (Object.keys(SCENE) as Mode[]).find(m => SCENE[m] === e.props.scene)
 
     if (mode === undefined) {
+      $.ui.log(`event-horizon: Backdrop scene ${e.props.scene} set by ${e.props.plugin} is not ours; left to it`)
+
       return next(e)
     }
+    $.ui.log(`event-horizon: drawing Backdrop ${e.props.scene} on ${e.surface} (set by ${e.props.plugin})`)
     const { Shader, Svg } = $.ui.resolve(e)
     const picture = <Svg source={scene(mode, DISK)} alt={ALT[mode]} isInteractive />
 

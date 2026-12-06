@@ -26,3 +26,18 @@ claude plugin install event-horizon --marketplace northongit/event-horizon
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `northongit/event-horizon`, then Add plugin.
+
+## Update
+
+```
+claude plugin marketplace update event-horizon
+claude plugin update event-horizon@event-horizon
+```
+
+Then start a new session: a running one keeps the version it started with.
+
+## If the black hole doesn't show
+
+- Check `claude plugin list` shows event-horizon at the latest version and enabled.
+- If you see a background that isn't the star map, that's the app's own background, or another theme mod's. Only one theme stands at a time, and another mod that draws every backdrop without passing it on hides this one. Turn the other theme mod off.
+- Run `claude --debug` and look for `event-horizon:` lines. They say whether the theme was drawn and which scene the app asked for.
