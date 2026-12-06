@@ -167,6 +167,26 @@ async function enter($: EngineInterface): Promise<void> {
   })
 }
 
+// The AFK screen: a full-window pane that paints nothing, laid over the
+// chat, so the black hole is all there is. Escape or its button goes back.
+const AFK = 'eh-afk'
+
+async function goHome($: EngineInterface): Promise<void> {
+  await show($, 'home')
+  void $.ui.open({
+    id: AFK,
+    title: 'Event Horizon',
+    placement: 'full',
+    backgroundColor: 'transparent',
+    closeOnEscape: true,
+  })
+}
+
+async function leave($: EngineInterface): Promise<void> {
+  await $.ui.close({ id: AFK })
+  await enter($)
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
@@ -182,13 +202,13 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'blackhole' }, async $ => {
-    await show($, 'home')
+    await goHome($)
 
     return { text: 'Back at the event horizon. Drag around the hole to spin it, up and down to tip it, tap the hole to dive in.' }
   })
 
   on('command.run', { command: 'chat' }, async $ => {
-    await enter($)
+    await leave($)
 
     return { text: 'Falling in…' }
   })
@@ -236,26 +256,49 @@ export const register: Register = on => {
         <Text color="#c9c6c0">north</Text>
         <Text color="#6f6c67"> · transmitting across the event horizon  </Text>
         {mode === 'home' ? (
-          <Button key="enter" label="◉ Enter chat" onPress={() => enter($)} />
+          <Button key="enter" label="◉ Enter chat" onPress={() => leave($)} />
         ) : (
-          <Button key="home" label="⌂ Home" onPress={() => show($, 'home')} />
+          <Button key="home" label="⌂ Home" onPress={() => goHome($)} />
         )}
       </Box>
     )
+  })
+
+  // The AFK screen itself: empty but for a quiet way back, top right.
+  on('ui.render', { component: 'Pane', requestId: AFK }, ($, e) => {
+    const { Box, Button, Text } = $.ui.resolve(e)
+
+    return (
+      <Box flexDirection="column" alignItems="flex-end">
+        <Button key="back" label="◉ Back to chat" onPress={() => leave($)} />
+        <Text color="#6f6c67">drag to spin · up and down to tip · Esc to go back</Text>
+      </Box>
+    )
+  })
+
+  // Left with Escape or the window's own close: fall back into the chat.
+  on('ui.close', async ($, e, next) => {
+    const closed = await next(e)
+
+    if (e.id === AFK && (await read($, current)) === 'home') {
+      await enter($)
+    }
+
+    return closed
   })
 
   on('ui.pointer', async ($, e, next) => {
     if (e.scene === SCENE.home) {
       // The hole, or the "tap to enter" just under it.
       if (Math.abs(e.x - 0.5) < 0.09 && Math.abs(e.y - 0.5) < 0.14) {
-        await enter($)
+        await leave($)
       }
     } else if (e.scene === SCENE.chat) {
       // The corner hole and its home button, top right but in from the edge,
       // so the desktop app's side panel doesn't cover it. Generous, as a
       // narrow window slices the scene's sides and moves them a little.
       if (e.x > 0.6 && e.x < 0.88 && e.y < 0.42) {
-        await show($, 'home')
+        await goHome($)
       }
     }
 
